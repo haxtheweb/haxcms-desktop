@@ -1,6 +1,7 @@
 // Boots the desktop's haxcms-nodejs shim (dist/src/haxcms-nodejs.server.js)
 // outside Electron against a throwaway home directory and checks that it
-// starts, stays on loopback, creates a site, and refuses cross-origin writes.
+// starts, stays on loopback, creates a site, refuses cross-origin writes, and
+// keeps its private config in ~/.haxcmsconfig, outside every site.
 // Run with: npm test
 // https://github.com/haxtheweb/issues/issues/3255
 const assert = require("assert");
@@ -63,6 +64,49 @@ async function run() {
 
   const siteJson = await fetch(`${origin}/_sites/smoke/site.json`);
   assert.strictEqual(siteJson.status, 200, "new site is served");
+
+  checkPrivateConfigHome();
+}
+
+// The desktop's private config (admin credentials, and with the cascade the
+// siteData / system / user scopes) lives in ~/.haxcmsconfig, never inside a
+// site, whose _config is public and gets exported and published.
+// https://github.com/haxtheweb/issues/issues/3447
+function checkPrivateConfigHome() {
+  const configHome = path.join(home, ".haxcmsconfig");
+  const siteDirectory = path.join(home, "_sites", "smoke");
+  assert.ok(fs.existsSync(path.join(configHome, ".user")), "admin credentials are in ~/.haxcmsconfig");
+  for (const secret of [".user", ".initial-admin-password", ".isHAXcmsConfig"]) {
+    assert.ok(
+      !fs.existsSync(path.join(siteDirectory, "_config", secret)),
+      `the site's public _config holds no ${secret}`,
+    );
+  }
+  // haxcms-nodejs releases before the private cascade have no resolver
+  let resolveStorage;
+  try {
+    ({ resolveStorage } = require("@haxtheweb/haxcms-nodejs/dist/lib/storageResolver.js"));
+  } catch (e) {
+    console.log("private cascade not in this haxcms-nodejs; scope checks skipped");
+    return;
+  }
+  const { discoverConfigPath } = require("@haxtheweb/haxcms-nodejs/dist/lib/discoverConfigPath.js");
+  assert.strictEqual(discoverConfigPath, configHome, "HAXcms config resolves to ~/.haxcmsconfig");
+  const manifest = JSON.parse(fs.readFileSync(path.join(siteDirectory, "site.json"), "utf8"));
+  const site = { siteDirectory: siteDirectory, manifest: manifest };
+  for (const scope of ["siteData", "system"]) {
+    const directory = resolveStorage(scope, { site: site }).directory;
+    assert.ok(
+      directory.startsWith(configHome + path.sep) || directory === configHome,
+      `${scope} resolves inside ~/.haxcmsconfig (${directory})`,
+    );
+    assert.ok(!directory.startsWith(siteDirectory + path.sep), `${scope} never resolves inside the site`);
+  }
+  assert.strictEqual(
+    resolveStorage("site", { site: site }).directory,
+    path.join(siteDirectory, "_config"),
+    "the public site scope is the site's own _config",
+  );
 }
 
 run()
