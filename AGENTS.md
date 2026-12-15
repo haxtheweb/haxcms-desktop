@@ -37,7 +37,7 @@ The HAX ecosystem consists of multiple interconnected repositories, each serving
 HAX is built on a foundation of community pillars that guide all development decisions and community interactions. These are not just technical specifications but ethical commitments:
 
 #### Core Pillars
-- **Accessible**: HAX maximizes accessibility while removing the knowledge required to maintain accessibility standards. Components adhere to WCAG 2.0 AA standards, with automated color contrast ratios and expert-audited implementations.
+- **Accessible**: HAX maximizes accessibility while removing the knowledge required to maintain accessibility standards. Components adhere to WCAG 2.2 AA standards, with automated color contrast ratios and expert-audited implementations.
 - **Extensible**: Built for sustainable extension through web standards, microservices, and modular architecture that grows with user needs.
 - **Free and Open**: Open community welcoming all (Penn State and beyond), embracing the 5Rs of OER (Retain, Reuse, Revise, Remix, Redistribute) for content and code.
 - **Efficient**: Optimized for performance through web standards over heavy libraries, lazy loading, offline capability, and minimal resource usage.
