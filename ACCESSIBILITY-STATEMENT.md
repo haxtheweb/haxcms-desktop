@@ -1,8 +1,8 @@
 # Accessibility Statement — haxtheweb/haxcms-desktop
 
-**Last updated:** November 2026  
+**Last updated:** December 2026  
 **Contact:** hax@psu.edu  
-**Standard:** WCAG 2.1 AA (with WCAG 2.0 AA baseline)
+**Standard:** WCAG 2.2 AA (since December 2026; previously WCAG 2.1 AA)
 
 ## Our Commitment
 
@@ -23,6 +23,7 @@
 
 - **There are no automated accessibility tests in this repository.** The dashboard and editor are tested where they are built (see above); the app shell is not.
 - **The menu bar is hidden on Windows and Linux** until you press Alt.
+- **The new WCAG 2.2 criteria no tool can check** (focus not obscured, dragging movements, consistent help, redundant entry, accessible authentication) have not had a recorded manual review of the app shell. The dashboard and editor are checked against WCAG 2.2 A and AA where they are built ([haxtheweb/issues#3522](https://github.com/haxtheweb/issues/issues/3522)).
 - **Screen reader testing of the installed app has not been recorded.** Reports from NVDA, JAWS, VoiceOver and Orca users are welcome.
 
 ## How You Can Help
