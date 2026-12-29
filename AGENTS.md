@@ -212,17 +212,7 @@ The HAX ecosystem uses a sophisticated build pipeline optimized for unbundled Ja
   - **Required** before submitting theme components
 
 ### Code Quality
-- **Linting**:
-  ```bash
-  npm run lint
-  ```
-  - Ensures code style compliance before committing
-  - Uses ESLint, Prettier, and Stylelint
-
-- **Fix issues automatically**:
-  ```bash
-  npm run lint:fix
-  ```
+- This repo has no lint script. `npm test` builds the app and runs its smoke test; run it before committing.
 
 ### Example `.dddignore` Template
 ```plaintext
@@ -253,7 +243,6 @@ LICENSE
   - Example: `[my-element] Add dynamic property binding`
 - **Pre-commit checks**:
   - Run `npm test` to ensure all tests pass.
-  - Run `npm run lint` to verify code style.
   - Run `hax audit` for web components to confirm DDD compliance.
 - **Commit Guidelines**:
   - Use clear, descriptive commit messages (e.g., "Add i18n support to my-element").
